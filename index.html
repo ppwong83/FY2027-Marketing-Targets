@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FY2027 Storage Goals: What Marketing Needs to Generate</title>
+<style>
+:root { color-scheme: light;
+  --midnight:#141B4D; --lake:#009CB6; --sedona:#DE754C; --seaweed:#004F59; --aqua:#65AEC1;
+  --sunset:#FFC658; --cooper:#7C2629; --nickel:#D0D0CE; --bg:#F5F7FA; --ink:#141B4D; --muted:#5b6285; }
+*{box-sizing:border-box}
+body{margin:0;font-family:'DM Sans',-apple-system,'Segoe UI',Calibri,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{background:linear-gradient(120deg,var(--midnight),var(--lake));color:#fff;padding:28px 32px 22px}
+header h1{margin:0 0 4px;font-size:28px;font-weight:800;letter-spacing:-.3px}
+header p{margin:0;opacity:.9;font-size:14px;max-width:820px}
+.controls{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;margin-top:18px}
+.controls label{font-size:12px;text-transform:uppercase;letter-spacing:.6px;opacity:.85;display:block;margin-bottom:4px}
+.seg{display:flex;flex-wrap:wrap}
+.seg button,.controls select{font:inherit;font-size:13px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;padding:6px 12px;cursor:pointer}
+.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0}
+.seg button.on{background:#fff;color:var(--midnight);font-weight:700}
+.controls select{border-radius:6px}.controls select option{color:#141B4D}
+main{max-width:1500px;margin:0 auto;padding:22px 24px 40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:20px}
+.chip{border:2px solid var(--c);color:var(--c);background:#fff;border-radius:20px;padding:4px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--c);color:#fff}
+.chips .lnk{background:none;border:none;color:var(--lake);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:#fff;border-radius:10px;padding:14px 16px;border-top:4px solid var(--lake);box-shadow:0 1px 3px rgba(20,27,77,.08)}
+.kpi.warn{border-top-color:var(--sedona)}
+.kpi small{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.kpi b{display:block;font-size:22px;font-weight:800;margin:3px 0 2px}
+.kpi span{font-size:13px;color:var(--muted)}
+.card{background:#fff;border-radius:10px;padding:18px 20px;margin-bottom:22px;box-shadow:0 1px 3px rgba(20,27,77,.08)}
+.card h2{margin:0 0 2px;font-size:18px;font-weight:800}
+.card .sub{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.row{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center;margin:7px 0;font-size:13.5px}
+.row .nm{font-weight:600}
+.bar{position:relative;height:24px;background:#eef1f5;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px}
+.bar em{position:absolute;right:8px;top:0;line-height:24px;font-style:normal;font-weight:700;font-size:12.5px}
+.bar.thin{height:16px;margin:2px 0}.bar.thin em{line-height:16px;font-size:11.5px}
+.stack{display:flex;height:28px;border-radius:5px;overflow:hidden;font-size:12px;font-weight:700;color:#fff}
+.stack div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin-bottom:8px}
+.legend span:before{content:'';display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;background:var(--k);vertical-align:-1px}
+svg.chart{width:100%;height:auto;display:block}
+svg text{font-family:'DM Sans',-apple-system,'Segoe UI',Calibri,Arial,sans-serif}
+.tabs{display:inline-flex;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font:inherit;font-size:13px;border:1px solid var(--lake);background:#fff;color:var(--lake);padding:5px 12px;cursor:pointer}
+.tabs button:first-child{border-radius:6px 0 0 6px}.tabs button:last-child{border-radius:0 6px 6px 0}
+.tabs button.on{background:var(--lake);color:#fff}
+table.heat{border-collapse:collapse;width:100%;font-size:12.5px}
+table.heat th{font-weight:700;padding:6px 4px;text-align:center;color:var(--muted)}
+table.heat td{padding:7px 4px;text-align:center;border:2px solid #fff}
+table.heat td.rl{text-align:left;font-weight:700;color:var(--ink);background:none;padding-left:0;white-space:nowrap}
+.funnel{display:grid;gap:8px}
+.fstep{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center}
+.fstep .lab{font-weight:700;font-size:14px}.fstep .lab small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.fbar{height:38px;border-radius:6px;color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;padding-left:12px;min-width:90px}
+.fconv{margin-left:162px;font-size:13px;color:var(--sedona);font-weight:700}
+.insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.ins{border-left:5px solid var(--lake);background:#f8fafc;border-radius:6px;padding:12px 14px}
+.ins.bad{border-left-color:var(--sedona)}.ins.watch{border-left-color:var(--sunset)}
+.ins h3{margin:0 0 4px;font-size:15px;font-weight:800}
+.ins p{margin:0;font-size:13.5px}
+.tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:2px 7px;border-radius:4px;margin-bottom:5px;color:#fff;background:var(--lake)}
+.ins.bad .tag{background:var(--sedona)}.ins.watch .tag{background:var(--midnight)}
+.glossary{font-size:13.5px;color:var(--muted)}
+.glossary b{color:var(--ink)}
+ul.next{margin:6px 0 0;padding-left:20px;font-size:14px}ul.next li{margin:5px 0}
+.note{font-size:12.5px;color:var(--muted);background:#fff8e6;border:1px solid var(--sunset);border-radius:8px;padding:10px 14px;margin-bottom:22px}
+footer{font-size:12px;color:var(--muted);text-align:center;padding:10px 0 0}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.mini{border:1px solid #e4e7ec;border-top:4px solid var(--lake);border-radius:8px;padding:8px 10px 4px;background:#fff}
+.mini h4{margin:0 0 2px;font-size:14px;font-weight:800}
+.ctabs{margin-bottom:6px}
+.ctabs button.on{background:var(--tc,var(--lake));border-color:var(--tc,var(--lake));color:#fff}
+.ctabs button:not(.on){border-color:var(--tc,var(--lake));color:var(--tc,var(--lake))}
+.ctabs{gap:6px}.ctabs button,.ctabs button:first-child,.ctabs button:last-child{border-radius:20px;border-width:2px;font-weight:600}
+.ctabs button[data-c="High Intent"].on{color:#141B4D}.ctabs button[data-c="High Intent"]:not(.on){color:#a77800}
+table.heat td.rl{position:sticky;left:0;background:#fff;z-index:1;padding-right:8px}
+.inputs{display:flex;flex-wrap:wrap;gap:18px;margin-top:6px}
+.inputs label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:4px;position:relative}
+.inputs input{font:inherit;font-size:16px;font-weight:700;padding:7px 10px;border:2px solid var(--lake);border-radius:6px;width:150px;color:var(--ink)}
+.inputs .pre{position:absolute;left:10px;bottom:9px;font-weight:700}
+.inputs label:first-child input{padding-left:22px}
+.inputs .suf{position:absolute;left:112px;bottom:9px;font-weight:700;color:var(--muted)}
+table.plan td,table.plan th{white-space:nowrap}
+table.plan td{border:none;border-bottom:1px solid #eef0f4;padding:7px 10px;text-align:right}
+table.plan th{text-align:right;padding:6px 10px}
+table.plan td.rl{text-align:left;position:static;background:none}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+table.sheet{border-collapse:separate;border-spacing:0;font-size:12px;width:100%}
+table.sheet th,table.sheet td{padding:6px 4px;text-align:right;white-space:nowrap;border-bottom:1px solid #e9ecf2}
+table.sheet thead th{background:var(--midnight);color:#fff;font-weight:700;position:sticky;top:0;z-index:2}
+table.sheet th.q,table.sheet td.q{background:#eef6f8}
+table.sheet thead th.q{background:var(--seaweed)}
+table.sheet th.fy,table.sheet td.fy{background:#e3eef1;font-weight:800;border-left:2px solid var(--midnight)}
+table.sheet thead th.fy{background:var(--lake)}
+table.sheet td.rl,table.sheet th.rl{text-align:left;position:sticky;left:0;z-index:1;background:#fff;white-space:normal;width:210px;padding-left:8px;font-weight:600}
+table.sheet thead th.rl{background:var(--midnight);z-index:3}
+table.sheet tr.sec td{background:var(--lake);color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.5px;font-size:12px;border:none}
+table.sheet tr.sec td.rl{background:var(--lake)}
+table.sheet tr.tot td{font-weight:800;border-top:2px solid var(--midnight)}
+table.sheet tr.tot td.rl{background:#f3f5f9}
+table.sheet tr.sub td{color:#5b6285;font-weight:400}
+table.sheet tr.sub td.rl{font-weight:400}
+table.sheet td.good{color:#004F59;font-weight:700}table.sheet td.low{color:#DE754C;font-weight:700}
+.sheetwrap{overflow-x:auto;border:1px solid #e4e7ec;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>FY2027 Storage Goals: What Marketing Needs to Generate</h1>
+  <p>The 2027 Storage bookings target worked back into SQLs, BALs and MQLs, month by month, in the planning sheet layout. A companion to the FY2026 funnel analysis.</p>
+</header>
+<main>
+  <div class="card">
+    <h2>Assumptions</h2>
+    <p class="sub">Edit any of the three inputs and every row recalculates. Conversion uses July to November 2026 (H2). December is left out because it is partial. An SQL is a booked sales meeting.</p>
+    <div class="inputs">
+      <label>Average deal size (MRR)<span class="pre">$</span><input type="number" id="inDeal" min="1" step="1" value="327"></label>
+      <label>SQL to closed-won win rate<input type="number" id="inWin" min="1" max="100" step="1" value="52"><span class="suf">%</span></label>
+      <label>Marketing share of target<input type="number" id="inShare" min="1" max="100" step="1" value="40"><span class="suf">%</span></label>
+      <label>Pipeline coverage<input type="number" id="inCov" min="1" max="10" step="0.1" value="2.5"><span class="suf">x</span></label>
+    </div>
+    <div id="planCheck"></div>
+  </div>
+  <div class="kpis" id="planKpis"></div>
+
+  <div class="card">
+    <h2>2027 monthly plan</h2>
+    <p class="sub">Months across, metrics down, with quarter and full year totals.</p>
+    <div class="sheetwrap" id="sheet"></div>
+    <p class="sub" style="margin:8px 0 0;font-size:12px">2026 actuals are January to November. Q4 and FY comparisons use October to November only, so they compare the same months in both years.</p>
+  </div>
+
+  <div class="card">
+    <h2>H2 conversion used for each campaign type</h2>
+    <p class="sub">The MQLs needed are split by each campaign's share of July to November MQLs, and converted with its own rates. Sorted by SQLs created.</p>
+    <div id="planCampaigns" style="overflow-x:auto"></div>
+  </div>
+
+  <div class="card">
+    <h2>What this means</h2>
+    <div class="insights">
+      <div class="ins watch"><span class="tag">Mix</span><h3>Most MQL volume comes from the lowest-yield campaigns</h3>
+        <p>At the July to November mix, Content Download, High Intent and Non-SaaS are 57% of MQLs but only 6% of SQLs. Demo Request, Newsletter Sign Up, Contact Us and Trade Show are 37% of MQLs and 91% of SQLs. Growing the second group, or lifting conversion in the first, changes the volume you need more than adding MQLs across the board.</p></div>
+      <div class="ins"><span class="tag">Lever</span><h3>Content Download follow-up is the largest single lever</h3>
+        <p>Lifting Content Download BAL to SQL from about 4% to 9% would add about 120 SQLs on the July to November base (+8%), which would cut the MQLs needed by about 7%.</p></div>
+      <div class="ins watch"><span class="tag">Sensitivity</span><h3>H2 conversion includes the October and November drop</h3>
+        <p>H2 converts 18 SQLs per 100 MQLs. If conversion returned to January to September levels (22 per 100), the MQLs needed would be about 18% lower.</p></div>
+      <div class="ins watch"><span class="tag">Timing</span><h3>Trade Show and Webinar will not be smooth</h3>
+        <p>The monthly split spreads each campaign evenly by its H2 share. Event-driven volume arrives in spikes, so overlay the 2027 event calendar before locking monthly campaign targets.</p></div>
+    </div>
+    <p class="glossary" style="margin-top:14px"><b>Method.</b> Marketing target = Storage monthly bookings ARR from the company plan, divided by 12 for MRR, times the marketing share. Deals = marketing MRR divided by average deal size. Pipeline created = Storage MRR target times the pipeline coverage (2.5x), so there is a buffer if conversion to closed-won falls short. Marketing pipeline = pipeline times the marketing share. SQLs = marketing pipeline divided by average MRR per deal. MQLs = SQLs divided by H2 SQLs per MQL, and BALs = MQLs times H2 BALs per MQL. At the default 2.5x coverage and 52% win rate, the pipeline is sized to close about 1.3x the marketing target. SQLs are counted in the same month as the booking, with no sales-cycle lag. The H2 rates are stage-to-stage ratios from monthly counts, like the rest of this dashboard.</p>
+  </div>
+  <footer>Sources: 2027 Targets by Business Unit (Storage, Monthly tab) and FY2026 monthly MQL, BAL and SQL stage counts (re-pulled December 22, 2026).</footer>
+</main>
+<script>
+const CH=["Contact Us", "Content Download", "Demo Request", "High Intent", "Newsletter Sign Up", "Non-SaaS", "Trade Show", "Unknown", "Webinar"];
+const COLORS={'Contact Us':'#009CB6','Content Download':'#DE754C','Demo Request':'#141B4D','High Intent':'#FFC658','Newsletter Sign Up':'#004F59','Non-SaaS':'#8E8E8C','Trade Show':'#65AEC1','Unknown':'#7C2629','Webinar':'#8a5fb0'};
+const MQL={"Contact Us": [23, 25, 17, 25, 19, 15, 50, 74, 65, 120, 67, 12], "Content Download": [363, 749, 740, 692, 292, 728, 1236, 720, 275, 1034, 337, 258], "Demo Request": [798, 548, 506, 517, 519, 429, 413, 503, 360, 367, 316, 246], "High Intent": [88, 91, 90, 180, 236, 215, 272, 239, 257, 252, 190, 12], "Newsletter Sign Up": [106, 102, 113, 124, 94, 95, 94, 91, 71, 109, 33, 12], "Non-SaaS": [3, 6, 3, 3, 4, 54, 52, 51, 37, 86, 37, 42], "Trade Show": [1, 82, 490, 690, 868, 88, 53, 52, 385, 55, 66, 29], "Unknown": [8, 13, 6, 6, 13, 3, 4, 20, 7, 3, 3, 0], "Webinar": [11, 166, 573, 9, 499, 269, 257, 173, 17, 37, 37, 31]}, BAL={"Contact Us": [5, 9, 10, 8, 3, 5, 15, 37, 32, 59, 38, 1], "Content Download": [204, 458, 393, 331, 132, 475, 710, 397, 160, 741, 253, 8], "Demo Request": [343, 274, 291, 273, 260, 245, 227, 298, 217, 242, 225, 127], "High Intent": [27, 28, 23, 27, 37, 46, 34, 20, 23, 41, 121, 1], "Newsletter Sign Up": [74, 62, 71, 83, 57, 66, 62, 44, 34, 72, 19, 4], "Non-SaaS": [1, 4, 3, 2, 0, 8, 8, 11, 6, 26, 9, 0], "Trade Show": [0, 9, 116, 242, 54, 16, 7, 7, 129, 15, 43, 2], "Unknown": [2, 3, 5, 3, 0, 2, 3, 4, 4, 2, 0, 0], "Webinar": [1, 1, 424, 4, 241, 134, 92, 129, 6, 9, 14, 2]}, SQL={"Contact Us": [5, 11, 9, 7, 2, 6, 15, 36, 30, 27, 17, 2], "Content Download": [26, 25, 39, 71, 19, 22, 28, 13, 6, 19, 14, 5], "Demo Request": [353, 250, 300, 259, 249, 280, 257, 306, 230, 145, 96, 94], "High Intent": [5, 4, 1, 5, 8, 4, 4, 2, 0, 3, 12, 0], "Newsletter Sign Up": [62, 53, 66, 69, 51, 62, 50, 44, 27, 31, 18, 0], "Non-SaaS": [1, 1, 3, 0, 1, 2, 1, 0, 0, 0, 0, 0], "Trade Show": [1, 9, 87, 202, 45, 24, 13, 5, 106, 7, 20, 3], "Unknown": [2, 6, 3, 1, 0, 2, 2, 2, 3, 1, 0, 0], "Webinar": [14, 3, 29, 27, 8, 25, 15, 7, 3, 2, 3, 2]};
+const pct=v=>v==null?'n/a':Math.round(v*100)+'%';
+const num=n=>Math.round(n).toLocaleString('en-US');
+const sum=(a,f,t)=>a.slice(f,t+1).reduce((x,y)=>x+(y||0),0);
+// ---------- 2027 plan ----------
+const PLAN_ARR=[634422.85,655967.06,680387.94,889678.78,996209.15,1108975.71,1310316.2,1405757.75,1500770.07,1419718.95,1338312.42,1262153.38];
+const plan={deal:327,win:52,share:40,cov:2.5,tab:'m'};
+const money=v=>v>=1e6?'$'+(v/1e6).toFixed(2)+'M':'$'+Math.round(v/1e3)+'K';
+function h2Stats(){
+  const rows=CH.map(c=>({c,mq:sum(MQL[c],6,10),bal:sum(BAL[c],6,10),sql:sum(SQL[c],6,10)}));
+  const tm=rows.reduce((t,r)=>t+r.mq,0),tb=rows.reduce((t,r)=>t+r.bal,0),tq=rows.reduce((t,r)=>t+r.sql,0);
+  rows.forEach(r=>{r.mix=r.mq/tm;r.a=r.mq?r.bal/r.mq:0;r.b=r.bal?r.sql/r.bal:0;r.e=r.mq?r.sql/r.mq:0;
+    r.y26={mq:sum(MQL[r.c],0,10)*12/11,bal:sum(BAL[r.c],0,10)*12/11,sql:sum(SQL[r.c],0,10)*12/11}});
+  rows.sort((p,q)=>q.sql-p.sql);
+  return{rows,tm,tb,tq,a:tb/tm,b:tq/tb,e:tq/tm};
+}
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const RG=[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[0,2],[3,5],[6,8],[9,11],[0,11]];
+const rs=(a,[x,y])=>{let t=0;for(let i=x;i<=y;i++)t+=(a[i]||0);return t};
+function renderPlan(){
+  const H=h2Stats(),deal=plan.deal,win=plan.win/100,share=plan.share/100;
+  const ok=deal>0&&win>0&&share>0;
+  const mrr=PLAN_ARR.map(a=>a/12),mk=mrr.map(v=>v*share),wins=mk.map(v=>ok?v/deal:0),sqls=mrr.map(v=>ok?v*plan.cov*share/deal:0),mqls=sqls.map(v=>v/H.e),bals=mqls.map(v=>v*H.a),pipe=mrr.map(v=>v*plan.cov),mpipe=pipe.map(v=>v*share);
+  const act=(f)=>MN.map((_,i)=>i<=10?CH.reduce((t,c)=>t+f[c][i],0):null);
+  const aM=act(MQL),aS=act(SQL);
+  const r26={mq:H.rows.reduce((t,r)=>t+r.y26.mq,0),bal:H.rows.reduce((t,r)=>t+r.y26.bal,0),sql:H.rows.reduce((t,r)=>t+r.y26.sql,0)};
+  const sqlT=rs(sqls,[0,11]),mqT=rs(mqls,[0,11]),balT=rs(bals,[0,11]),mrrT=rs(mrr,[0,11]),mkT=rs(mk,[0,11]),winsT=rs(wins,[0,11]),arrT=PLAN_ARR.reduce((a,b)=>a+b,0);
+  const chg=(n,o)=>{const d=n/o-1;return (d>=0?'+':'')+Math.round(d*100)+'%'};
+  document.getElementById('planCheck').innerHTML=sqlT<r26.sql?`<div class="note" style="margin:14px 0 0"><b>Check this share.</b> At a ${plan.share}% marketing share, the ${num(sqlT)} SQLs needed are ${Math.round((1-sqlT/r26.sql)*100)}% below the ${num(r26.sql)} SQLs this funnel produced in 2026 (annualized). That suggests this funnel includes SQLs credited to Sales or BDRs, or that marketing's 2026 share was higher. Set the share to 100% to see the full-funnel requirement.</div>`:`<div class="note" style="margin:14px 0 0;background:#eef7f9;border-color:#65AEC1"><b>Compared with 2026.</b> The ${num(sqlT)} SQLs needed are ${Math.round((sqlT/r26.sql-1)*100)}% above the ${num(r26.sql)} SQLs this funnel produced in 2026 (annualized).</div>`;
+  document.getElementById('planKpis').innerHTML=`
+   <div class="kpi"><small>2027 Storage target</small><b>${money(mrrT)} MRR</b><span>${money(arrT)} ARR, company plan</span></div>
+   <div class="kpi"><small>Marketing target (${plan.share}%)</small><b>${money(mkT)} MRR</b><span>${money(mkT*12)} ARR, about ${num(winsT)} deals</span></div>
+   <div class="kpi"><small>SQLs needed</small><b>${num(sqlT)}</b><span>${num(sqlT/12)} a month on average</span></div>
+   <div class="kpi"><small>BALs needed</small><b>${num(balT)}</b><span>${num(balT/12)} a month on average</span></div>
+   <div class="kpi"><small>MQLs needed</small><b>${num(mqT)}</b><span>${num(mqT/12)} a month on average</span></div>`;
+  // sheet helpers
+  const usd=v=>'$'+Math.round(v).toLocaleString('en-US');
+  const usdk=v=>v>=1e6?'$'+(v/1e6).toFixed(2)+'M':'$'+Math.round(v/1e3)+'K';
+  const cls=i=>i>=12&&i<16?' q':i===16?' fy':'';
+  const row=(lab,vals,fmt,o={})=>`<tr class="${o.c||''}"><td class="rl">${o.dot?`<span class="dot" style="background:${o.dot}"></span>`:''}${lab}</td>`+vals.map((v,i)=>`<td class="${(cls(i)+' '+((o.cc&&o.cc(v,i))||'')).trim()}">${v==null||isNaN(v)?'-':fmt(v)}</td>`).join('')+'</tr>';
+  const sec=t=>`<tr class="sec"><td class="rl">${t}</td>${RG.map(()=>'<td></td>').join('')}</tr>`;
+  const S=a=>RG.map(r=>rs(a,r));
+  // 2026 actual sums over available months only (Jan to Nov), and matching 2027 sums
+  const avail=RG.map(([x,y])=>[x,Math.min(y,10)]);
+  const Sa=a=>avail.map(([x,y])=>y<x?null:rs(a,[x,y]));
+  const pctOf=(act,goal)=>RG.map((r,i)=>{const [x,y]=avail[i];if(y<x)return null;const g=rs(goal,[x,y]);return g?rs(act,[x,y])/g:null});
+  const pf=v=>Math.round(v*100)+'%';
+  const gc=v=>v>=1?'good':'low';
+  let h='<table class="sheet"><thead><tr><th class="rl">FY2027</th>'+MN.map(m=>`<th>${m}</th>`).join('')+'<th class="q">Q1</th><th class="q">Q2</th><th class="q">Q3</th><th class="q">Q4</th><th class="fy">FY27</th></tr></thead><tbody>';
+  h+=sec('Storage bookings (MRR)');
+  h+=row('Storage MRR bookings target (company plan)',S(mrr),usdk);
+  h+=row(`Marketing contribution (${plan.share}%)`,S(mk),usdk);
+  h+=row(`Pipeline created (${plan.cov}x Storage target)`,S(pipe),usdk,{c:'tot'});
+  h+=row('SQL to closed-won win rate (for reference)',RG.map(()=>win),pf,{c:'sub'});
+  h+=row(`Marketing pipeline (${plan.share}% share)`,S(mpipe),usdk,{c:'tot'});
+  h+=row('Average MRR per deal',RG.map(()=>deal),usd,{c:'sub'});
+  h+=row('SQLs needed (marketing pipeline / avg MRR per deal)',S(sqls),num,{c:'tot'});
+  h+=row('Deals needed to hit marketing contribution',S(wins),num,{c:'sub'});
+  h+=sec('MQL channel projections (MQLs needed)');
+  H.rows.forEach(r=>{h+=row(r.c,S(mqls.map(v=>v*r.mix)),num,{dot:COLORS[r.c]})});
+  h+=row('TOTAL MQL GOAL',S(mqls),num,{c:'tot'});
+  h+=sec('BAL projections (BALs needed)');
+  H.rows.forEach(r=>{h+=row(r.c,S(mqls.map(v=>v*r.mix*r.a)),num,{dot:COLORS[r.c]})});
+  h+=row('TOTAL BALs (using each campaign rate)',S(mqls.map(v=>H.rows.reduce((t,r)=>t+v*r.mix*r.a,0))),num,{c:'tot'});
+  h+=sec('SQL projections (SQLs needed)');
+  H.rows.forEach(r=>{h+=row(r.c,S(mqls.map(v=>v*r.mix*r.e)),num,{dot:COLORS[r.c]})});
+  h+=row('TOTAL SQL GOAL',S(mqls.map(v=>H.rows.reduce((t,r)=>t+v*r.mix*r.e,0))),num,{c:'tot'});
+  h+='</tbody></table>';
+  document.getElementById('sheet').innerHTML=h;
+  // conversion table
+  let c='<table class="heat plan"><tr><th style="text-align:left">Campaign</th><th>Share of MQLs</th><th>MQL to BAL</th><th>BAL to SQL</th><th>SQLs per 100 MQLs</th><th>2027 MQLs needed</th><th>2026 MQLs (annualized)</th><th>Change</th></tr>';
+  H.rows.forEach(r=>{const mq=mqT*r.mix;c+=`<tr><td class="rl"><span class="dot" style="background:${COLORS[r.c]}"></span>${r.c}</td><td>${pct(r.mix)}</td><td>${pct(r.a)}</td><td>${pct(r.b)}</td><td>${(r.e*100).toFixed(1)}</td><td><b>${num(mq)}</b></td><td style="color:#5b6285">${num(r.y26.mq)}</td><td style="font-weight:700;color:${mq>=r.y26.mq?'#004F59':'#DE754C'}">${r.y26.mq>0?chg(mq,r.y26.mq):'n/a'}</td></tr>`});
+  c+=`<tr style="border-top:2px solid #141B4D"><td class="rl">Total</td><td>100%</td><td>${pct(H.a)}</td><td>${pct(H.b)}</td><td>${(H.e*100).toFixed(1)}</td><td><b>${num(mqT)}</b></td><td style="color:#5b6285">${num(r26.mq)}</td><td style="font-weight:700">${chg(mqT,r26.mq)}</td></tr></table>`;
+  document.getElementById('planCampaigns').innerHTML=c;
+}
+['inDeal','inWin','inShare','inCov'].forEach(id=>document.getElementById(id).addEventListener('input',e=>{const v=parseFloat(e.target.value);plan[id==='inDeal'?'deal':id==='inWin'?'win':id==='inCov'?'cov':'share']=isNaN(v)?0:v;renderPlan()}));
+try{renderPlan()}catch(e){console.error(e);document.body.insertAdjacentHTML('afterbegin','<pre style="color:#b00;padding:12px">'+e.message+'</pre>')}
+</script>
+</body>
+</html>
